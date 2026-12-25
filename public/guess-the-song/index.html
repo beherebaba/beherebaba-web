@@ -6,41 +6,44 @@
 <title>Guess the song</title>
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#8f1d2c;color:#fff6e6;font:17px/1.5 system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:20px 16px 48px;display:grid;gap:24px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
-h1{font:800 40px/1.05 Georgia,serif;margin:0}
-h2{font-size:20px;line-height:1.3;margin:0 0 4px}
-p{margin:4px 0}
-.video{aspect-ratio:16/9;background:#4d0d17;margin:14px 0}
+[hidden]{display:none!important}
+body{margin:0;background:#fffaf0;color:#2b0b12;font:20px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:14px 16px 120px}
+h1{font-size:34px;line-height:1.1;margin:0 0 12px}
+h1 small{font-size:20px;font-weight:500}
+button,.btn{display:block;width:100%;font:700 21px/1.2 system-ui,sans-serif;min-height:60px;padding:12px 16px;border:2px solid #8f1d2c;border-radius:12px;background:#fff;color:#8f1d2c;cursor:pointer;text-align:center;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:4px solid #1b5fc1;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+#play,#open{min-height:76px;font-size:27px;background:#17663a;border-color:#17663a;color:#fff}
+#play.stop{background:#b3202f;border-color:#b3202f}
+#status{margin:10px 0;min-height:30px;font-weight:600}
+.video{aspect-ratio:16/9;min-height:200px;width:100%;background:#2b0b12;border-radius:8px;overflow:hidden}
 .video iframe,.video>div{width:100%;height:100%;border:0;display:block}
-button{font:600 17px/1.2 system-ui,sans-serif;min-height:48px;padding:10px 16px;border:0;border-radius:8px;cursor:pointer;background:#6b1320;color:#fff6e6}
-button:disabled{opacity:.5;cursor:default}
-button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-#play{background:#ffc845;color:#3a0810;flex:1 1 200px;font-size:20px;min-height:60px}
-#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
-#grid button{padding:0;min-height:54px;font-size:19px}
-#grid .done{background:#1f5a3d}
-#grid [aria-current=true]{background:#ffc845;color:#3a0810}
-#msg{background:#fff6e6;color:#3a0810;padding:12px 14px;border-radius:8px}
-#msg a{color:#8f1d2c;font-weight:700}
-#msg:empty{display:none}
-@media(max-width:760px){h1{font-size:32px}main{padding-top:14px;gap:16px}.row>button{flex:1 1 auto}#play{flex-basis:100%}}
-@media(max-height:500px) and (orientation:landscape){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:10px}h1{font-size:26px}.video{margin:8px 0;max-height:55vh;width:100%}.row{margin:8px 0}}
+#answer{margin:12px 0;padding:10px 14px;background:#ffe9b0;border-radius:12px}
+#answer b{display:block;font-size:23px;line-height:1.3}
+#after{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+#after button{font-size:19px}
+nav{position:fixed;inset:auto 0 0;background:#fffaf0;border-top:2px solid #e3cfae;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+nav div{max-width:608px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#next{background:#8f1d2c;color:#fff}
+#listBtn{margin-top:22px}
+ol{list-style:none;margin:12px 0;padding:0}
+li button{text-align:left;font-size:19px;font-weight:600;border-width:0 0 1px;border-color:#e3cfae;border-radius:0;color:#2b0b12;background:none}
+li button[aria-current=true]{background:#ffe9b0}
+li i{font-style:normal;color:#17663a;white-space:nowrap}
+@media(min-width:700px) and (min-height:521px){.video{width:min(100%,58vh);margin:auto}}
+@media(max-height:520px) and (orientation:landscape){main{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}.video{grid-column:2;grid-row:1/6}#listBtn,#list{grid-column:1/3}}
 </style></head><body><main>
-<section>
-<h1 id="num">Song 1</h1>
-<div class="video"><div id="player"></div></div>
-<div id="msg" role="status"></div>
-<div class="row"><button id="play" disabled>Loading player…</button><button id="more" disabled>5 more seconds</button><button id="full" disabled>Play on</button><button id="stop" disabled>Stop</button></div>
-<h2 id="title"></h2><p id="info"></p>
-<div class="row"><button id="prev">Previous</button><button id="next">Next song</button></div>
-</section>
-<section><h2>Host screen</h2>
-<p>Keep this screen turned away from the guests. It shows the answers.</p>
-<div id="grid"></div><p>Green means already played.</p></section>
+<h1 id="num"></h1>
+<div><button id="play" disabled>Loading…</button><a id="open" class="btn" target="_blank" rel="noopener" hidden></a></div>
+<p id="status" role="status"></p>
+<div class="video" id="video"><div id="player"></div></div>
+<div id="answer">Answer (don’t show guests)<b id="title"></b></div>
+<div id="after" hidden><button id="more">Play 5 more seconds</button><button id="full">Play the full song</button></div>
+<button id="listBtn" aria-expanded="false">See all songs</button>
+<div id="list" hidden><ol id="ol"></ol><button id="reset">Start the game again from Song 1</button></div>
 </main>
+<nav><div><button id="prev">Previous song</button><button id="next">Next song</button></div></nav>
 <script>
 // [YouTube id, start second, end second, answer]
 const songs=[
@@ -69,33 +72,66 @@ const songs=[
 ["eEPsgXHLTtY",0,13,"Bai Mi Patang Udvit Hote (Lakhat Ashi Dekhani)"],
 ["OkNLme6dCsE",7,20,"Mee Raat Takali (Jait Re Jait)"],
 ["FuBr2udZQrs",7,22,"Vara Gai Gaane | वारा गाई गाणे (Sansar)"]];
-const $=i=>document.getElementById(i);
-let cur=0,yt=null,ready=false,stopAt=null;const done=new Set();
-function draw(){
-  const [,a,b,t]=songs[cur];
-  $('num').textContent='Song '+(cur+1);$('title').textContent=t;
-  $('info').textContent=`Plays from ${a}s to ${b}s (${b-a} seconds)`;
+const blocked=new Set(['1Dlr6SG7Vm4','37C01bClMBs','bnYyvOknqYo','Qxbx0Qo2eq4']); // owners do not allow playing outside YouTube
+const $=i=>document.getElementById(i),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+let cur=0,done=new Set(),yt=null,ready=false,offline='';
+let stopAt=0,halted=false,grace=0,waiting=0,heard=false; // stopAt is always set; Infinity only for the full song
+try{const s=JSON.parse(localStorage.guess||'{}');if(songs[s.cur])cur=s.cur;done=new Set(s.done||[])}catch(e){}
+const save=()=>{try{localStorage.guess=JSON.stringify({cur,done:[...done]})}catch(e){}};
+const state=()=>ready&&yt.getPlayerState?yt.getPlayerState():-1;
+const busy=()=>waiting||(!halted&&(state()===1||state()===3));
+function show(){
+  const [v,a,b,t]=songs[cur],n=cur+1,bad=blocked.has(v),on=!bad&&busy(),was=done.has(cur);
+  $('num').innerHTML='Song '+n+' <small>of '+songs.length+'</small>';
+  $('title').textContent=t;
+  $('play').hidden=$('video').hidden=bad;$('open').hidden=!bad;
+  $('play').disabled=!ready;$('play').className=on?'stop':'';
+  $('play').textContent=!ready?'Loading…':on?'Stop':was?'Play Song '+n+' again':'Play Song '+n;
+  $('after').hidden=bad||on||!heard;
+  let s;
+  if(bad){$('open').textContent='Open Song '+n+' on YouTube';$('open').href=`https://www.youtube.com/watch?v=${v}&t=${a}s`;s=`This song only plays on YouTube. Pause it yourself at ${mmss(b)}, then come back here.`}
+  else if(offline)s=offline;
+  else if(waiting)s=Date.now()-waiting>4000?'Still loading. If you see an advert, wait or tap Skip.':'Starting…';
+  else if(on)s=stopAt===Infinity?'Playing the full song.':'Playing. Stops by itself in '+Math.max(1,Math.ceil(stopAt-yt.getCurrentTime()))+' seconds.';
+  else if(heard)s='Stopped. Ask the guests to guess.';
+  else if(was)s='You have already played this song.';
+  else s='The music will stop by itself.';
+  if($('status').textContent!==s)$('status').textContent=s;
   $('prev').disabled=cur===0;$('next').disabled=cur===songs.length-1;
-  $('grid').replaceChildren(...songs.map((s,i)=>{const e=document.createElement('button');
-    e.textContent=i+1;e.className=done.has(i)?'done':'';e.setAttribute('aria-current',i===cur);
-    e.setAttribute('aria-label','Song '+(i+1)+(done.has(i)?', played':''));e.onclick=()=>go(i);return e}));
+  $('next').textContent=cur===songs.length-1?'Last song':'Next song';
 }
-function go(i){cur=i;stopAt=null;$('msg').textContent='';draw();if(ready)yt.cueVideoById({videoId:songs[i][0],startSeconds:songs[i][1]})}
-function fail(text){
-  const a=document.createElement('a');a.target='_blank';a.rel='noopener';
-  a.href=`https://www.youtube.com/watch?v=${songs[cur][0]}&t=${songs[cur][1]}s`;a.textContent='Open it on YouTube';
-  $('msg').replaceChildren(text+' ',a,`, and pause at ${songs[cur][2]} seconds.`);
+function list(){$('ol').replaceChildren(...songs.map((s,i)=>{const l=document.createElement('li'),b=document.createElement('button');
+  b.textContent=(i+1)+'. '+s[3]+' ';if(done.has(i)){const p=document.createElement('i');p.textContent='Played';b.append(p)}
+  b.setAttribute('aria-current',i===cur);b.onclick=()=>{toggle(false);go(i)};l.append(b);return l}))}
+function toggle(o){$('list').hidden=!o;$('listBtn').setAttribute('aria-expanded',o);$('listBtn').textContent=o?'Hide all songs':'See all songs';if(o)list()}
+function mark(){heard=true;if(!done.has(cur)){done.add(cur);save()}}
+function go(i){cur=i;heard=false;const [v,a,b]=songs[i];stopAt=b;halted=false;waiting=0;save();
+  if(ready){if(blocked.has(v))yt.stopVideo();else yt.cueVideoById({videoId:v,startSeconds:a})}
+  scrollTo(0,0);show()}
+function playClip(){const [v,a,b]=songs[cur];stopAt=b;halted=false;waiting=Date.now();grace=Date.now()+1200;yt.loadVideoById({videoId:v,startSeconds:a});show()}
+function halt(){halted=true;waiting=0;yt.pauseVideo();show()}
+function tick(){
+  if(!ready)return;
+  if(!halted&&state()===1&&Date.now()>grace&&yt.getCurrentTime()>=stopAt)halt();
+  show();
 }
-$('play').onclick=()=>{const [v,a,b]=songs[cur];$('msg').textContent='';stopAt=b;done.add(cur);draw();yt.loadVideoById({videoId:v,startSeconds:a})};
-$('more').onclick=()=>{stopAt=Math.max(yt.getCurrentTime(),songs[cur][1])+5;yt.playVideo()};
-$('full').onclick=()=>{stopAt=null;yt.playVideo()};
-$('stop').onclick=()=>yt.pauseVideo();
+$('play').onclick=()=>{if(busy()){mark();halt()}else playClip()};
+$('more').onclick=()=>{stopAt=Math.max(yt.getCurrentTime(),songs[cur][1])+5;halted=false;waiting=Date.now();yt.playVideo();show()};
+$('full').onclick=()=>{stopAt=Infinity;halted=false;waiting=Date.now();yt.playVideo();show()};
+$('open').onclick=()=>{mark()};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-setInterval(()=>{if(ready&&stopAt!==null&&yt.getPlayerState()===1&&yt.getCurrentTime()>=stopAt){yt.pauseVideo();stopAt=null}},100);
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('player',{videoId:songs[0][0],playerVars:{start:songs[0][1],playsinline:1,rel:0},events:{
-  onReady(){ready=true;for(const i of ['play','more','full','stop'])$(i).disabled=false;$('play').textContent='Play clip';if(cur)go(cur)},
-  onError(e){stopAt=null;fail(e.data===101||e.data===150?'The owner does not allow this song to play here.':'This song could not play here (error '+e.data+').')}}})};
-draw();
-if(location.protocol==='file:')$('msg').textContent='YouTube will not play on a page opened straight from a file. Put this page online first, then open its web link.';
-else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{$('msg').textContent='Could not reach YouTube. Check the internet connection and reload.'};document.body.append(s)}
+$('listBtn').onclick=()=>toggle($('list').hidden);
+$('reset').onclick=()=>{done.clear();toggle(false);go(0)};
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('player',{playerVars:{playsinline:1,rel:0,controls:0,disablekb:1,fs:0},videoId:songs[cur][0],events:{
+  onReady(){ready=true;go(cur);setInterval(tick,100)},
+  onStateChange(e){
+    if(e.data===1){
+      if(halted){halted=false;stopAt=songs[cur][2];grace=Date.now()+1200;yt.seekTo(songs[cur][1],true)} // video itself was tapped: replay the clip
+      waiting=0;mark()}
+    if(e.data===2)waiting=0;
+    show()},
+  onError(){waiting=0;blocked.add(songs[cur][0]);show()}}})};
+show();
+if(location.protocol==='file:'){offline='This page only works from its web link.';show()}
+else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{offline='No internet. Check the Wi-Fi, then reload this page.';show()};document.body.append(s)}
 </script></body></html>
