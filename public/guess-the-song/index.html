@@ -3,77 +3,108 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#8e0f2b">
 <title>Guess the song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700&family=Yatra+One&display=swap">
 <style>
+:root{--wine:#5c0a22;--red:#a81232;--gold:#ffb627;--cream:#fff4d9;--teal:#006a71}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:#fffaf0;color:#2b0b12;font:20px/1.45 system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:14px 16px 120px}
-h1{font-size:34px;line-height:1.1;margin:0 0 12px}
-h1 small{font-size:20px;font-weight:500}
-button,.btn{display:block;width:100%;font:700 21px/1.2 system-ui,sans-serif;min-height:60px;padding:12px 16px;border:2px solid #8f1d2c;border-radius:12px;background:#fff;color:#8f1d2c;cursor:pointer;text-align:center;text-decoration:none}
-button:focus-visible,a:focus-visible{outline:4px solid #1b5fc1;outline-offset:2px}
-button:disabled{opacity:.4;cursor:default}
-#play,#open{min-height:76px;font-size:27px;background:#17663a;border-color:#17663a;color:#fff}
-#play.stop{background:#b3202f;border-color:#b3202f}
-#status{margin:10px 0;min-height:30px;font-weight:600}
-.video{aspect-ratio:16/9;min-height:200px;width:100%;background:#2b0b12;border-radius:8px;overflow:hidden}
-.video iframe,.video>div{width:100%;height:100%;border:0;display:block}
-#answer{margin:12px 0;padding:10px 14px;background:#ffe9b0;border-radius:12px}
-#answer b{display:block;font-size:23px;line-height:1.3}
-#after{display:grid;gap:10px;grid-template-columns:1fr 1fr}
-#after button{font-size:19px}
-nav{position:fixed;inset:auto 0 0;background:#fffaf0;border-top:2px solid #e3cfae;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-nav div{max-width:608px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#next{background:#8f1d2c;color:#fff}
-#listBtn{margin-top:22px}
-ol{list-style:none;margin:12px 0;padding:0}
-li button{text-align:left;font-size:19px;font-weight:600;border-width:0 0 1px;border-color:#e3cfae;border-radius:0;color:#2b0b12;background:none}
-li button[aria-current=true]{background:#ffe9b0}
-li i{font-style:normal;color:#17663a;white-space:nowrap}
-@media(min-width:700px) and (min-height:521px){.video{width:min(100%,58vh);margin:auto}}
-@media(max-height:520px) and (orientation:landscape){main{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}.video{grid-column:2;grid-row:1/6}#listBtn,#list{grid-column:1/3}}
-</style></head><body><main>
-<h1 id="num"></h1>
-<div><button id="play" disabled>Loading…</button><a id="open" class="btn" target="_blank" rel="noopener" hidden></a></div>
-<p id="status" role="status"></p>
-<div class="video" id="video"><div id="player"></div></div>
-<div id="answer">Answer (don’t show guests)<b id="title"></b></div>
-<div id="after" hidden><button id="more">Play 5 more seconds</button><button id="full">Play the full song</button></div>
-<button id="listBtn" aria-expanded="false">See all songs</button>
-<div id="list" hidden><ol id="ol"></ol><button id="reset">Start the game again from Song 1</button></div>
-</main>
+html{background:var(--red)}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--cream);font:500 18px/1.35 Mukta,system-ui,sans-serif;background:repeating-conic-gradient(from 0deg at 50% 250px,#a81232 0 6deg,#b91c37 6deg 12deg) fixed}
+.toran{height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34'%3E%3Cpath d='M30 5c7 8 7 18 0 28c-7-10-7-20 0-28z' fill='%231d7a45'/%3E%3Cpath d='M30 8v20' stroke='%23135a31' stroke-width='1.5'/%3E%3Cg stroke='%23d96a00' stroke-width='1.5' stroke-dasharray='2 2'%3E%3Ccircle cx='0' cy='8' r='7' fill='%23ffb627'/%3E%3Ccircle cx='60' cy='8' r='7' fill='%23ffb627'/%3E%3Ccircle cx='15' cy='8' r='7' fill='%23ff8a1f'/%3E%3Ccircle cx='30' cy='8' r='7' fill='%23ffb627'/%3E%3Ccircle cx='45' cy='8' r='7' fill='%23ff8a1f'/%3E%3C/g%3E%3Cg fill='%23d96a00'%3E%3Ccircle cx='0' cy='8' r='2.5'/%3E%3Ccircle cx='15' cy='8' r='2.5'/%3E%3Ccircle cx='30' cy='8' r='2.5'/%3E%3Ccircle cx='45' cy='8' r='2.5'/%3E%3Ccircle cx='60' cy='8' r='2.5'/%3E%3C/g%3E%3C/svg%3E") 50% 0/60px 34px repeat-x}
+main{max-width:560px;margin:auto;padding:0 16px 104px}
+button,.btn{font:700 19px/1.15 Mukta,system-ui,sans-serif;border:0;border-radius:12px;padding:8px 12px;min-height:52px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #111}
+.top{margin-top:-8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#num{font-size:16px;margin:0}
+#showAll{min-height:44px;padding:4px 0 4px 12px;font-size:17px;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+h1{font:400 32px/1.12 "Yatra One",Mukta,serif;margin:0;color:var(--gold);text-shadow:0 2px 0 var(--wine),0 3px 0 var(--wine);text-wrap:balance}
+#sub{margin:1px 0 8px;font-size:18px}
+.hall{position:relative;padding:16px;background:var(--wine);border-radius:14px;overflow:hidden}
+.hall::before,.hall::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#c98a2a 0 3.5px,transparent 4.5px) 0 0/16px 16px round}
+.hall::after{background:radial-gradient(circle at 25% 25%,#fff1b8 0 4px,#ffb62788 5px,transparent 7px),radial-gradient(circle at 75% 75%,#fff1b8 0 4px,#ffb62788 5px,transparent 7px);background-size:32px 32px;background-repeat:round;opacity:.0}
+.on .hall::after{opacity:1;animation:chase .9s steps(1) infinite}
+@keyframes chase{50%{transform:scaleX(-1)}}
+.screen{position:relative;z-index:1;aspect-ratio:16/9;min-height:200px;width:100%;background:#1c0410;display:grid;grid-template:100%/100%;align-items:center}
+.screen iframe,.screen>#player{width:100%;height:100%;border:0;display:block;grid-area:1/1}
+#ytonly{grid-area:1/1;padding:16px;margin:0;font:400 25px/1.25 "Yatra One",Mukta,serif;text-align:center;color:var(--gold)}
+.panel{margin-top:10px;background:var(--cream);color:#3a0716;border-radius:14px;padding:12px}
+#status{margin:0;font-weight:700;font-size:18px;text-align:center}
+.bar{height:8px;border-radius:4px;background:#ecd7a6;margin:7px 0 10px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--red)}
+#play,#open{width:100%;min-height:66px;font:400 27px/1.1 "Yatra One",Mukta,serif;background:var(--gold);color:#4a0619;box-shadow:inset 0 -4px 0 #dd8d0b}
+#play.stop{background:var(--red);color:#fff;box-shadow:inset 0 -4px 0 #760a20}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.more button{min-height:48px;font-size:18px}
+.more button{background:#fff;color:#7a0c26;box-shadow:inset 0 0 0 2px #c98a2a}
+button:disabled{opacity:.42;cursor:default}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--wine);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+nav div{max-width:528px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+nav button{min-height:54px;font-size:20px}
+#prev{background:none;color:var(--cream);box-shadow:inset 0 0 0 2px #c78}
+#next{background:var(--teal);color:#fff}
+dialog{border:0;padding:0;margin:auto;width:min(560px,100%);height:100dvh;max-width:none;max-height:none;background:var(--cream);color:#3a0716}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#2b0410cc}
+.head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--wine);color:var(--cream);padding:10px 16px}
+.head h2{font:400 26px/1.1 "Yatra One",Mukta,serif;margin:0;color:var(--gold)}
+.head button{background:var(--cream);color:#5c0a22;min-height:48px;padding:6px 16px}
+#ol{flex:1;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0}
+#ol button{width:100%;min-height:62px;border-radius:0;background:none;color:inherit;display:grid;grid-template-columns:34px 1fr auto;gap:8px;text-align:left;padding:8px 16px;border-bottom:1px solid #e6cf9b}
+#ol small{display:block;font:500 16px/1.25 Mukta,sans-serif;color:#6d3a3f}
+#ol i{font:700 16px/1 Mukta,sans-serif;color:#1a6b3c}
+#ol [aria-current=true]{background:#ffdf94}
+.foot{flex:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:2px solid #e6cf9b}
+#reset{width:100%;background:#fff;color:#7a0c26;box-shadow:inset 0 0 0 2px #c98a2a}
+@media(min-width:700px) and (min-height:521px){.hall{width:min(100%,62vh);margin:auto}dialog{height:min(86dvh,760px);border-radius:16px}}
+@media(max-height:520px) and (orientation:landscape){.toran{display:none}main{max-width:920px;padding-top:4px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:16px}.top{grid-column:1/3}.title{grid-column:1/3}h1{font-size:25px}#sub{margin-bottom:6px}.panel{margin:0}.screen{min-height:0}.title{display:flex;align-items:baseline;gap:14px}#sub{margin:0 0 4px}.top{margin:0}#showAll{min-height:40px}.hall{width:min(100%,calc((100dvh - 172px)*1.7))}nav{padding-block:6px}nav button{min-height:44px}main{padding-bottom:66px}.panel{padding:8px 12px}#play,#open{min-height:54px}.bar{margin:4px 0 6px}}
+@media(max-height:650px) and (orientation:portrait){.toran{height:18px}.top{margin-top:-4px}#sub{display:none}h1{margin-bottom:8px}#play,#open{min-height:58px}.panel{padding:8px 12px 10px;margin-top:8px}.bar{margin:4px 0 8px}nav{padding-block:7px calc(7px + env(safe-area-inset-bottom))}nav button{min-height:50px}}
+@media(prefers-reduced-motion:reduce){.on .hall::after{animation:none}}
+</style></head><body><div class="toran" aria-hidden="true"></div>
+<main id="main">
+<div class="top"><p id="num"></p><button id="showAll">Show all songs</button></div>
+<div class="title"><h1 id="title"></h1><p id="sub"></p></div>
+<div class="hall"><div class="screen"><div id="player"></div><p id="ytonly" hidden>This song plays only on YouTube</p></div></div>
+<section class="panel" aria-label="Play controls">
+<p id="status" role="status"></p><div class="bar" id="bar"><div id="fill"></div></div>
+<button id="play" disabled>Loading…</button><a id="open" class="btn" target="_blank" rel="noopener" hidden>Open on YouTube</a>
+<div class="more" id="after"><button id="more">5 more seconds</button><button id="full">Full song</button></div>
+</section></main>
 <nav><div><button id="prev">Previous song</button><button id="next">Next song</button></div></nav>
+<dialog id="list" aria-labelledby="lh"><div class="head"><h2 id="lh">All songs</h2><button id="close">✕&nbsp; Close</button></div><ol id="ol"></ol><div class="foot"><button id="reset">Start again from Song 1</button></div></dialog>
 <script>
-// [YouTube id, start second, end second, answer]
+// [YouTube id, start second, end second, song, film or detail]
 const songs=[
-["4xcZvqCh-ic",5,22,"Aanewala Pal Janewala Hai (Golmaal)"],
-["Zm4V6ty4K6k",0,22,"Tere Bina Zindagi Se (Aandhi)"],
-["Z5D1dhTMclI",6,12,"Kya Hua Tera Wada (Hum Kisise Kum Naheen)"],
-["3IF9o2crV84",0,19,"Tera Mujhse Hai Pehle Ka Naata Koi (Aa Gale Lag Jaa)"],
-["CpYuH4Cc8Mk",0,13,"Raah Pe Rehte Hain Yaadon Pe Basar Karte"],
-["hvDvLqaAdHc",0,11,"Angrezi Mein Kehte Hain (Khud-Daar)"],
-["7MPnJN_nN4c",0,11,"Choodi Nahin Ye Mera Dil (Gambler)"],
-["Zxu-rWjyM3Y",8,18,"Bhatukalichya Khela Madhali | भातुकलीच्या खेळामधली"],
-["Gzfmk3oKiMM",8,19,"Laajun Hasane | लाजून हासणे"],
-["1Dlr6SG7Vm4",0,12,"Tere Mere Milan Ki Yeh Raina (Abhimaan)"],
-["-IDTaWOj8g4",7,15,"Chandra Aahe Sakshila"],
-["37C01bClMBs",7,17,"Piya Aiso Jiya Mein (Sahib Bibi Aur Ghulam)"],
-["1h4Y2NPq1pE",7,14,"Chafa Bolena | चाफा बोलेना"],
-["ArDj9XDTxfM",7,18,"Manachya Dhundit | मनाच्या धुंदीत लहरीत ये ना"],
-["ApkFNR7ZvY8",7,14,"Ha Khel Sawalyancha | हा खेळ सावल्यांचा"],
-["5kKvWdt-IKA",7,17,"Kunachya Khandyavar | कुणाच्या खांद्यावर कुणाचे ओझे"],
-["Oo-WHs3bw34",0,11,"Mere Haathon Mein (Chandni)"],
-["TdxRN56ZHN8",6,12,"Dehachi Tijori | देहाची तिजोरी"],
-["bnYyvOknqYo",5,15,"Ek Main Aur Ek Tu (Khel Khel Mein)"],
-["Eipq_IC7NYA",0,15,"Baharla Ha Madhumas (Maharashtra Shaheer)"],
-["9SA6rAOkaDs",9,20,"He Rashtra Devtanche | हे राष्ट्र देवतांचे"],
-["Qxbx0Qo2eq4",4,20,"Aasman Se Aaya Farishta (An Evening in Paris)"],
-["eEPsgXHLTtY",0,13,"Bai Mi Patang Udvit Hote (Lakhat Ashi Dekhani)"],
-["OkNLme6dCsE",7,20,"Mee Raat Takali (Jait Re Jait)"],
-["FuBr2udZQrs",7,22,"Vara Gai Gaane | वारा गाई गाणे (Sansar)"]];
+["4xcZvqCh-ic",5,22,"Aanewala Pal Janewala Hai","Golmaal"],
+["Zm4V6ty4K6k",0,22,"Tere Bina Zindagi Se","Aandhi"],
+["Z5D1dhTMclI",6,12,"Kya Hua Tera Wada","Hum Kisise Kum Naheen"],
+["3IF9o2crV84",0,19,"Tera Mujhse Hai Pehle Ka Naata Koi","Aa Gale Lag Jaa"],
+["CpYuH4Cc8Mk",0,13,"Raah Pe Rehte Hain","Kishore Kumar"],
+["hvDvLqaAdHc",0,11,"Angrezi Mein Kehte Hain","Khud-Daar"],
+["7MPnJN_nN4c",0,11,"Choodi Nahin Ye Mera Dil","Gambler"],
+["Zxu-rWjyM3Y",8,18,"Bhatukalichya Khela Madhali","भातुकलीच्या खेळामधली"],
+["Gzfmk3oKiMM",8,19,"Laajun Hasane","लाजून हासणे"],
+["1Dlr6SG7Vm4",0,12,"Tere Mere Milan Ki Yeh Raina","Abhimaan"],
+["-IDTaWOj8g4",7,15,"Chandra Aahe Sakshila","Asha Bhosle, Sudhir Phadke"],
+["37C01bClMBs",7,17,"Piya Aiso Jiya Mein","Sahib Bibi Aur Ghulam"],
+["1h4Y2NPq1pE",7,14,"Chafa Bolena","चाफा बोलेना"],
+["ArDj9XDTxfM",7,18,"Manachya Dhundit","मनाच्या धुंदीत लहरीत ये ना"],
+["ApkFNR7ZvY8",7,14,"Ha Khel Sawalyancha","हा खेळ सावल्यांचा"],
+["5kKvWdt-IKA",7,17,"Kunachya Khandyavar","कुणाच्या खांद्यावर कुणाचे ओझे"],
+["Oo-WHs3bw34",0,11,"Mere Haathon Mein","Chandni"],
+["TdxRN56ZHN8",6,12,"Dehachi Tijori","देहाची तिजोरी"],
+["bnYyvOknqYo",5,15,"Ek Main Aur Ek Tu","Khel Khel Mein"],
+["Eipq_IC7NYA",0,15,"Baharla Ha Madhumas","Maharashtra Shaheer"],
+["9SA6rAOkaDs",9,20,"He Rashtra Devtanche","हे राष्ट्र देवतांचे"],
+["Qxbx0Qo2eq4",4,20,"Aasman Se Aaya Farishta","An Evening in Paris"],
+["eEPsgXHLTtY",0,13,"Bai Mi Patang Udvit Hote","Lakhat Ashi Dekhani"],
+["OkNLme6dCsE",7,20,"Mee Raat Takali","Jait Re Jait"],
+["FuBr2udZQrs",7,22,"Vara Gai Gaane","वारा गाई गाणे"],
+["jCEdTq3j-0U",0,8,"Gallan Goodiyaan","Dil Dhadakne Do"]];
 const blocked=new Set(['1Dlr6SG7Vm4','37C01bClMBs','bnYyvOknqYo','Qxbx0Qo2eq4']); // owners do not allow playing outside YouTube
 const $=i=>document.getElementById(i),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const text=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 let cur=0,done=new Set(),yt=null,ready=false,offline='';
 let stopAt=0,halted=false,grace=0,waiting=0,heard=false; // stopAt is always set; Infinity only for the full song
 try{const s=JSON.parse(localStorage.guess||'{}');if(songs[s.cur])cur=s.cur;done=new Set(s.done||[])}catch(e){}
@@ -81,47 +112,45 @@ const save=()=>{try{localStorage.guess=JSON.stringify({cur,done:[...done]})}catc
 const state=()=>ready&&yt.getPlayerState?yt.getPlayerState():-1;
 const busy=()=>waiting||(!halted&&(state()===1||state()===3));
 function show(){
-  const [v,a,b,t]=songs[cur],n=cur+1,bad=blocked.has(v),on=!bad&&busy(),was=done.has(cur);
-  $('num').innerHTML='Song '+n+' <small>of '+songs.length+'</small>';
-  $('title').textContent=t;
-  $('play').hidden=$('video').hidden=bad;$('open').hidden=!bad;
+  const [v,a,b,t,f]=songs[cur],bad=blocked.has(v),on=!bad&&busy(),was=done.has(cur);
+  text($('num'),`Song ${cur+1} of ${songs.length}`);text($('title'),t);text($('sub'),f);
+  $('main').classList.toggle('on',on&&!waiting);
+  $('ytonly').hidden=!bad;const p=$('player');p.hidden=bad;
+  $('play').hidden=$('bar').hidden=$('after').hidden=bad;$('open').hidden=!bad;
   $('play').disabled=!ready;$('play').className=on?'stop':'';
-  $('play').textContent=!ready?'Loading…':on?'Stop':was?'Play Song '+n+' again':'Play Song '+n;
-  $('after').hidden=bad||on||!heard;
-  let s;
-  if(bad){$('open').textContent='Open Song '+n+' on YouTube';$('open').href=`https://www.youtube.com/watch?v=${v}&t=${a}s`;s=`This song only plays on YouTube. Pause it yourself at ${mmss(b)}, then come back here.`}
+  text($('play'),!ready?'Loading…':on?'Stop':heard?'Play again':'Play song');
+  $('more').disabled=$('full').disabled=on||!heard;
+  let s,w=0;
+  if(bad){$('open').href=`https://www.youtube.com/watch?v=${v}&t=${a}s`;s=`Pause it yourself at ${mmss(b)}, then come back here`}
   else if(offline)s=offline;
-  else if(waiting)s=Date.now()-waiting>4000?'Still loading. If you see an advert, wait or tap Skip.':'Starting…';
-  else if(on)s=stopAt===Infinity?'Playing the full song.':'Playing. Stops by itself in '+Math.max(1,Math.ceil(stopAt-yt.getCurrentTime()))+' seconds.';
-  else if(heard)s='Stopped. Ask the guests to guess.';
-  else if(was)s='You have already played this song.';
-  else s='The music will stop by itself.';
-  if($('status').textContent!==s)$('status').textContent=s;
+  else if(waiting)s=Date.now()-waiting>4000?'Still loading. If you see an advert, tap Skip':'Starting…';
+  else if(on){const c=yt.getCurrentTime();s=stopAt===Infinity?'Playing the full song':`Stops by itself in ${Math.max(1,Math.ceil(stopAt-c))} seconds`;w=stopAt===Infinity?100:(c-a)/(stopAt-a)*100}
+  else if(heard){s='Now ask everyone to guess';w=100}
+  else s=was?'You have already played this song':'The music stops by itself';
+  text($('status'),s);$('fill').style.width=Math.min(100,Math.max(0,w))+'%';
   $('prev').disabled=cur===0;$('next').disabled=cur===songs.length-1;
-  $('next').textContent=cur===songs.length-1?'Last song':'Next song';
 }
-function list(){$('ol').replaceChildren(...songs.map((s,i)=>{const l=document.createElement('li'),b=document.createElement('button');
-  b.textContent=(i+1)+'. '+s[3]+' ';if(done.has(i)){const p=document.createElement('i');p.textContent='Played';b.append(p)}
-  b.setAttribute('aria-current',i===cur);b.onclick=()=>{toggle(false);go(i)};l.append(b);return l}))}
-function toggle(o){$('list').hidden=!o;$('listBtn').setAttribute('aria-expanded',o);$('listBtn').textContent=o?'Hide all songs':'See all songs';if(o)list()}
+function fit(){const h=$('title');h.style.fontSize='';let z=parseFloat(getComputedStyle(h).fontSize);while(z>24&&h.offsetHeight>z*1.6)h.style.fontSize=--z+'px'}
+function list(){$('ol').replaceChildren(...songs.map((s,i)=>{
+  const l=document.createElement('li'),b=document.createElement('button'),n=document.createElement('span'),t=document.createElement('span'),f=document.createElement('small'),p=document.createElement('i');
+  n.textContent=i+1;t.textContent=s[3];f.textContent=s[4];t.append(f);p.textContent=done.has(i)?'Played':'';b.append(n,t,p);
+  b.setAttribute('aria-current',i===cur);b.onclick=()=>{$('list').close();if(i!==cur)go(i)};l.append(b);return l}))}
 function mark(){heard=true;if(!done.has(cur)){done.add(cur);save()}}
 function go(i){cur=i;heard=false;const [v,a,b]=songs[i];stopAt=b;halted=false;waiting=0;save();
   if(ready){if(blocked.has(v))yt.stopVideo();else yt.cueVideoById({videoId:v,startSeconds:a})}
-  scrollTo(0,0);show()}
+  scrollTo(0,0);show();fit()}
 function playClip(){const [v,a,b]=songs[cur];stopAt=b;halted=false;waiting=Date.now();grace=Date.now()+1200;yt.loadVideoById({videoId:v,startSeconds:a});show()}
 function halt(){halted=true;waiting=0;yt.pauseVideo();show()}
-function tick(){
-  if(!ready)return;
-  if(!halted&&state()===1&&Date.now()>grace&&yt.getCurrentTime()>=stopAt)halt();
-  show();
-}
+function tick(){if(!halted&&state()===1&&Date.now()>grace&&yt.getCurrentTime()>=stopAt)halt();show()}
 $('play').onclick=()=>{if(busy()){mark();halt()}else playClip()};
 $('more').onclick=()=>{stopAt=Math.max(yt.getCurrentTime(),songs[cur][1])+5;halted=false;waiting=Date.now();yt.playVideo();show()};
 $('full').onclick=()=>{stopAt=Infinity;halted=false;waiting=Date.now();yt.playVideo();show()};
-$('open').onclick=()=>{mark()};
+$('open').onclick=()=>mark();
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-$('listBtn').onclick=()=>toggle($('list').hidden);
-$('reset').onclick=()=>{done.clear();toggle(false);go(0)};
+$('showAll').onclick=()=>{list();$('list').showModal();$('ol').children[cur].scrollIntoView({block:'center'})};
+$('close').onclick=()=>$('list').close();
+$('list').onclick=e=>{if(e.target===$('list'))$('list').close()};
+$('reset').onclick=()=>{done.clear();$('list').close();go(0)};
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('player',{playerVars:{playsinline:1,rel:0,controls:0,disablekb:1,fs:0},videoId:songs[cur][0],events:{
   onReady(){ready=true;go(cur);setInterval(tick,100)},
   onStateChange(e){
@@ -131,7 +160,7 @@ window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('player',{playerVars:{plays
     if(e.data===2)waiting=0;
     show()},
   onError(){waiting=0;blocked.add(songs[cur][0]);show()}}})};
-show();
-if(location.protocol==='file:'){offline='This page only works from its web link.';show()}
-else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{offline='No internet. Check the Wi-Fi, then reload this page.';show()};document.body.append(s)}
+show();fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);document.fonts?.addEventListener?.('loadingdone',fit);
+if(location.protocol==='file:'){offline='This page only works from its web link';show()}
+else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{offline='No internet. Check the Wi-Fi, then reload';show()};document.body.append(s)}
 </script></body></html>
