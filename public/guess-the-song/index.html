@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Guess the song</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#8f1d2c;color:#fff6e6;font:17px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px 16px 48px;display:grid;gap:24px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+h1{font:800 40px/1.05 Georgia,serif;margin:0}
+h2{font-size:20px;line-height:1.3;margin:0 0 4px}
+p{margin:4px 0}
+.video{aspect-ratio:16/9;background:#4d0d17;margin:14px 0}
+.video iframe,.video>div{width:100%;height:100%;border:0;display:block}
+button{font:600 17px/1.2 system-ui,sans-serif;min-height:48px;padding:10px 16px;border:0;border-radius:8px;cursor:pointer;background:#6b1320;color:#fff6e6}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#play{background:#ffc845;color:#3a0810;flex:1 1 200px;font-size:20px;min-height:60px}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+#grid button{padding:0;min-height:54px;font-size:19px}
+#grid .done{background:#1f5a3d}
+#grid [aria-current=true]{background:#ffc845;color:#3a0810}
+#msg{background:#fff6e6;color:#3a0810;padding:12px 14px;border-radius:8px}
+#msg a{color:#8f1d2c;font-weight:700}
+#msg:empty{display:none}
+@media(max-width:760px){h1{font-size:32px}main{padding-top:14px;gap:16px}.row>button{flex:1 1 auto}#play{flex-basis:100%}}
+@media(max-height:500px) and (orientation:landscape){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:10px}h1{font-size:26px}.video{margin:8px 0;max-height:55vh;width:100%}.row{margin:8px 0}}
+</style></head><body><main>
+<section>
+<h1 id="num">Song 1</h1>
+<div class="video"><div id="player"></div></div>
+<div id="msg" role="status"></div>
+<div class="row"><button id="play" disabled>Loading player…</button><button id="more" disabled>5 more seconds</button><button id="full" disabled>Play on</button><button id="stop" disabled>Stop</button></div>
+<h2 id="title"></h2><p id="info"></p>
+<div class="row"><button id="prev">Previous</button><button id="next">Next song</button></div>
+</section>
+<section><h2>Host screen</h2>
+<p>Keep this screen turned away from the guests. It shows the answers.</p>
+<div id="grid"></div><p>Green means already played.</p></section>
+</main>
+<script>
+// [YouTube id, start second, end second, answer]
+const songs=[
+["4xcZvqCh-ic",5,22,"Aanewala Pal Janewala Hai (Golmaal)"],
+["Zm4V6ty4K6k",0,22,"Tere Bina Zindagi Se (Aandhi)"],
+["Z5D1dhTMclI",6,12,"Kya Hua Tera Wada (Hum Kisise Kum Naheen)"],
+["3IF9o2crV84",0,19,"Tera Mujhse Hai Pehle Ka Naata Koi (Aa Gale Lag Jaa)"],
+["CpYuH4Cc8Mk",0,13,"Raah Pe Rehte Hain Yaadon Pe Basar Karte"],
+["hvDvLqaAdHc",0,11,"Angrezi Mein Kehte Hain (Khud-Daar)"],
+["7MPnJN_nN4c",0,11,"Choodi Nahin Ye Mera Dil (Gambler)"],
+["Zxu-rWjyM3Y",8,18,"Bhatukalichya Khela Madhali | भातुकलीच्या खेळामधली"],
+["Gzfmk3oKiMM",8,19,"Laajun Hasane | लाजून हासणे"],
+["1Dlr6SG7Vm4",0,12,"Tere Mere Milan Ki Yeh Raina (Abhimaan)"],
+["-IDTaWOj8g4",7,15,"Chandra Aahe Sakshila"],
+["37C01bClMBs",7,17,"Piya Aiso Jiya Mein (Sahib Bibi Aur Ghulam)"],
+["1h4Y2NPq1pE",7,14,"Chafa Bolena | चाफा बोलेना"],
+["ArDj9XDTxfM",7,18,"Manachya Dhundit | मनाच्या धुंदीत लहरीत ये ना"],
+["ApkFNR7ZvY8",7,14,"Ha Khel Sawalyancha | हा खेळ सावल्यांचा"],
+["5kKvWdt-IKA",7,17,"Kunachya Khandyavar | कुणाच्या खांद्यावर कुणाचे ओझे"],
+["Oo-WHs3bw34",0,11,"Mere Haathon Mein (Chandni)"],
+["TdxRN56ZHN8",6,12,"Dehachi Tijori | देहाची तिजोरी"],
+["bnYyvOknqYo",5,15,"Ek Main Aur Ek Tu (Khel Khel Mein)"],
+["Eipq_IC7NYA",0,15,"Baharla Ha Madhumas (Maharashtra Shaheer)"],
+["9SA6rAOkaDs",9,20,"He Rashtra Devtanche | हे राष्ट्र देवतांचे"],
+["Qxbx0Qo2eq4",4,20,"Aasman Se Aaya Farishta (An Evening in Paris)"],
+["eEPsgXHLTtY",0,13,"Bai Mi Patang Udvit Hote (Lakhat Ashi Dekhani)"],
+["OkNLme6dCsE",7,20,"Mee Raat Takali (Jait Re Jait)"],
+["FuBr2udZQrs",7,22,"Vara Gai Gaane | वारा गाई गाणे (Sansar)"]];
+const $=i=>document.getElementById(i);
+let cur=0,yt=null,ready=false,stopAt=null;const done=new Set();
+function draw(){
+  const [,a,b,t]=songs[cur];
+  $('num').textContent='Song '+(cur+1);$('title').textContent=t;
+  $('info').textContent=`Plays from ${a}s to ${b}s (${b-a} seconds)`;
+  $('prev').disabled=cur===0;$('next').disabled=cur===songs.length-1;
+  $('grid').replaceChildren(...songs.map((s,i)=>{const e=document.createElement('button');
+    e.textContent=i+1;e.className=done.has(i)?'done':'';e.setAttribute('aria-current',i===cur);
+    e.setAttribute('aria-label','Song '+(i+1)+(done.has(i)?', played':''));e.onclick=()=>go(i);return e}));
+}
+function go(i){cur=i;stopAt=null;$('msg').textContent='';draw();if(ready)yt.cueVideoById({videoId:songs[i][0],startSeconds:songs[i][1]})}
+function fail(text){
+  const a=document.createElement('a');a.target='_blank';a.rel='noopener';
+  a.href=`https://www.youtube.com/watch?v=${songs[cur][0]}&t=${songs[cur][1]}s`;a.textContent='Open it on YouTube';
+  $('msg').replaceChildren(text+' ',a,`, and pause at ${songs[cur][2]} seconds.`);
+}
+$('play').onclick=()=>{const [v,a,b]=songs[cur];$('msg').textContent='';stopAt=b;done.add(cur);draw();yt.loadVideoById({videoId:v,startSeconds:a})};
+$('more').onclick=()=>{stopAt=Math.max(yt.getCurrentTime(),songs[cur][1])+5;yt.playVideo()};
+$('full').onclick=()=>{stopAt=null;yt.playVideo()};
+$('stop').onclick=()=>yt.pauseVideo();
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+setInterval(()=>{if(ready&&stopAt!==null&&yt.getPlayerState()===1&&yt.getCurrentTime()>=stopAt){yt.pauseVideo();stopAt=null}},100);
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('player',{videoId:songs[0][0],playerVars:{start:songs[0][1],playsinline:1,rel:0},events:{
+  onReady(){ready=true;for(const i of ['play','more','full','stop'])$(i).disabled=false;$('play').textContent='Play clip';if(cur)go(cur)},
+  onError(e){stopAt=null;fail(e.data===101||e.data===150?'The owner does not allow this song to play here.':'This song could not play here (error '+e.data+').')}}})};
+draw();
+if(location.protocol==='file:')$('msg').textContent='YouTube will not play on a page opened straight from a file. Put this page online first, then open its web link.';
+else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{$('msg').textContent='Could not reach YouTube. Check the internet connection and reload.'};document.body.append(s)}
+</script></body></html>
