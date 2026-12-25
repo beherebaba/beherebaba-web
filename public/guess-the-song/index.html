@@ -21,7 +21,12 @@ button,.btn{font:700 19px/1.15 Mukta,system-ui,sans-serif;border:0;border-radius
 #num{font-size:16px;margin:0}
 #showAll{min-height:44px;padding:4px 0 4px 12px;font-size:17px;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 h1{font:400 32px/1.12 "Yatra One",Mukta,serif;margin:0;color:var(--gold);text-shadow:0 2px 0 var(--wine),0 3px 0 var(--wine);text-wrap:balance}
-#sub{margin:1px 0 8px;font-size:18px}
+.info{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-4px 0 2px}
+#sub{margin:0;font-size:18px}
+#showAll,#hintBtn{flex:none}
+#hintBtn{min-height:44px;padding:4px 0 4px 12px;font-size:18px;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+#hint{background:var(--cream);color:#3a0716;border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:20px;line-height:1.35}
+#hint b{display:block;font-size:16px;color:#7a0c26}
 .hall{position:relative;padding:16px;background:var(--wine);border-radius:14px;overflow:hidden}
 .hall::before,.hall::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#c98a2a 0 3.5px,transparent 4.5px) 0 0/16px 16px round}
 .hall::after{background:radial-gradient(circle at 25% 25%,#fff1b8 0 4px,#ffb62788 5px,transparent 7px),radial-gradient(circle at 75% 75%,#fff1b8 0 4px,#ffb62788 5px,transparent 7px);background-size:32px 32px;background-repeat:round;opacity:.0}
@@ -58,13 +63,13 @@ dialog::backdrop{background:#2b0410cc}
 .foot{flex:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:2px solid #e6cf9b}
 #reset{width:100%;background:#fff;color:#7a0c26;box-shadow:inset 0 0 0 2px #c98a2a}
 @media(min-width:700px) and (min-height:521px){.hall{width:min(100%,62vh);margin:auto}dialog{height:min(86dvh,760px);border-radius:16px}}
-@media(max-height:520px) and (orientation:landscape){.toran{display:none}main{max-width:920px;padding-top:4px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:16px}.top{grid-column:1/3}.title{grid-column:1/3}h1{font-size:25px}#sub{margin-bottom:6px}.panel{margin:0}.screen{min-height:0}.title{display:flex;align-items:baseline;gap:14px}#sub{margin:0 0 4px}.top{margin:0}#showAll{min-height:40px}.hall{width:min(100%,calc((100dvh - 172px)*1.7))}nav{padding-block:6px}nav button{min-height:44px}main{padding-bottom:66px}.panel{padding:8px 12px}#play,#open{min-height:54px}.bar{margin:4px 0 6px}}
-@media(max-height:650px) and (orientation:portrait){.toran{height:18px}.top{margin-top:-4px}#sub{display:none}h1{margin-bottom:8px}#play,#open{min-height:58px}.panel{padding:8px 12px 10px;margin-top:8px}.bar{margin:4px 0 8px}nav{padding-block:7px calc(7px + env(safe-area-inset-bottom))}nav button{min-height:50px}}
+@media(max-height:520px) and (orientation:landscape){.toran{display:none}main{max-width:920px;padding-top:4px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:16px}.top{grid-column:1/3}.title{grid-column:1/3}h1{font-size:25px}#sub{margin-bottom:6px}.panel{margin:0}.screen{min-height:0}.info{margin:-6px 0 0}.top{margin:0}#showAll{min-height:40px}.hall{width:min(100%,calc((100dvh - 206px)*1.7))}nav{padding-block:6px}nav button{min-height:44px}main{padding-bottom:66px}.panel{padding:8px 12px}#play,#open{min-height:54px}.bar{margin:4px 0 6px}}
+@media(max-height:650px) and (orientation:portrait){.toran{height:18px}.top{margin-top:-4px}.info{margin:-7px 0 -3px}#play,#open{min-height:58px}.panel{padding:8px 12px 10px;margin-top:8px}.bar{margin:4px 0 8px}nav{padding-block:7px calc(7px + env(safe-area-inset-bottom))}nav button{min-height:50px}}
 @media(prefers-reduced-motion:reduce){.on .hall::after{animation:none}}
 </style></head><body><div class="toran" aria-hidden="true"></div>
 <main id="main">
 <div class="top"><p id="num"></p><button id="showAll">Show all songs</button></div>
-<div class="title"><h1 id="title"></h1><p id="sub"></p></div>
+<div class="title"><h1 id="title"></h1><div class="info"><p id="sub"></p><button id="hintBtn" aria-expanded="false" aria-controls="hint">Show hint</button></div><div id="hint" hidden><b>Read this out</b><span id="hintText"></span></div></div>
 <div class="hall"><div class="screen"><div id="player"></div><p id="ytonly" hidden>This song plays only on YouTube</p></div></div>
 <section class="panel" aria-label="Play controls">
 <p id="status" role="status"></p><div class="bar" id="bar"><div id="fill"></div></div>
@@ -80,7 +85,7 @@ const songs=[
 ["Zm4V6ty4K6k",0,22,"Tere Bina Zindagi Se","Aandhi"],
 ["Z5D1dhTMclI",6,12,"Kya Hua Tera Wada","Hum Kisise Kum Naheen"],
 ["3IF9o2crV84",0,19,"Tera Mujhse Hai Pehle Ka Naata Koi","Aa Gale Lag Jaa"],
-["CpYuH4Cc8Mk",0,13,"Raah Pe Rehte Hain","Kishore Kumar"],
+["CpYuH4Cc8Mk",0,13,"Raah Pe Rehte Hain","Namkeen"],
 ["hvDvLqaAdHc",0,11,"Angrezi Mein Kehte Hain","Khud-Daar"],
 ["7MPnJN_nN4c",0,11,"Choodi Nahin Ye Mera Dil","Gambler"],
 ["Zxu-rWjyM3Y",8,18,"Bhatukalichya Khela Madhali","भातुकलीच्या खेळामधली"],
@@ -102,6 +107,35 @@ const songs=[
 ["OkNLme6dCsE",7,20,"Mee Raat Takali","Jait Re Jait"],
 ["FuBr2udZQrs",7,22,"Vara Gai Gaane","वारा गाई गाणे"],
 ["jCEdTq3j-0U",0,8,"Gallan Goodiyaan","Dil Dhadakne Do"]];
+// one line per song, in the same order, for the host to read out
+const hints=[
+"From a comedy where the hero invents a twin brother to save his job. Watch the moustache.",
+"A husband and wife meet again after many years. The film was stopped during the Emergency.",
+"This song won Mohammed Rafi his only National Award.",
+"Shashi Kapoor plays a skater and Sharmila Tagore is his heroine. The music is by R. D. Burman.",
+"Sanjeev Kumar plays a truck driver, always on the move. Gulzar wrote the words.",
+"Amitabh Bachchan and Parveen Babi. One small sentence, said in many Indian languages.",
+"Dev Anand, 1971, with S. D. Burman’s music. He offers her something very fragile.",
+"Sung by Arun Date. A childhood game, and a love story that stays unfinished.",
+"The only brother among the Mangeshkar sisters sings this. He knows all her little excuses.",
+"The husband and wife in this film are both singers. In real life, the two stars had just married.",
+"A love duet by Asha Bhosle and Sudhir Phadke. Someone up above is watching them.",
+"Meena Kumari dresses up and waits for a husband who spends his nights elsewhere. Geeta Dutt sings.",
+"Lata Mangeshkar sings a poem by the poet ‘Bee’. Someone in it is sulking.",
+"Jaywant Kulkarni calls his sweetheart to come to him, in a carefree mood.",
+"The title song of a 1976 Marathi thriller. The same film gave us ‘Gomu Sangatina’.",
+"From the film where Nilu Phule and Dr Shriram Lagoo come face to face.",
+"Sridevi dances to this. It has been played at sangeets ever since 1989.",
+"Three escaped prisoners take shelter in a good man’s house. Sudhir Phadke composed this and sang it.",
+"Rishi Kapoor and Neetu Singh play college students, a few years before their real wedding.",
+"A newer song with an old-time feel, from a film about the man who sang ‘Garja Maharashtra Maza’.",
+"A patriotic song written by Ga. Di. Madgulkar, the poet of Geet Ramayan.",
+"Shammi Kapoor makes his entry hanging from a helicopter.",
+"From a Jayashree Gadkar film. Think of Makar Sankranti.",
+"Smita Patil in the hills with the Thakar tribe. Na. Dho. Mahanor’s words, Hridaynath’s music.",
+"Lata Mangeshkar sings about something you can feel but never see.",
+"A rich family is on a cruise ship. This whole song was filmed in one single shot."
+];
 const blocked=new Set(['1Dlr6SG7Vm4','37C01bClMBs','bnYyvOknqYo','Qxbx0Qo2eq4']); // owners do not allow playing outside YouTube
 const $=i=>document.getElementById(i),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const text=(e,t)=>{if(e.textContent!==t)e.textContent=t};
@@ -135,16 +169,21 @@ function list(){$('ol').replaceChildren(...songs.map((s,i)=>{
   const l=document.createElement('li'),b=document.createElement('button'),n=document.createElement('span'),t=document.createElement('span'),f=document.createElement('small'),p=document.createElement('i');
   n.textContent=i+1;t.textContent=s[3];f.textContent=s[4];t.append(f);p.textContent=done.has(i)?'Played':'';b.append(n,t,p);
   b.setAttribute('aria-current',i===cur);b.onclick=()=>{$('list').close();if(i!==cur)go(i)};l.append(b);return l}))}
+function hint(o){$('hint').hidden=!o;$('hintBtn').setAttribute('aria-expanded',o);text($('hintBtn'),o?'Hide hint':'Show hint');text($('hintText'),hints[cur]);
+  // keep the hint and the main button on screen together
+  if(o&&document.querySelector('.panel').getBoundingClientRect().bottom>document.querySelector('nav').getBoundingClientRect().top)scrollTo(0,document.querySelector('.info').getBoundingClientRect().top+scrollY-4);
+  else if(!o)scrollTo(0,0)}
 function mark(){heard=true;if(!done.has(cur)){done.add(cur);save()}}
 function go(i){cur=i;heard=false;const [v,a,b]=songs[i];stopAt=b;halted=false;waiting=0;save();
   if(ready){if(blocked.has(v))yt.stopVideo();else yt.cueVideoById({videoId:v,startSeconds:a})}
-  scrollTo(0,0);show();fit()}
+  scrollTo(0,0);hint(false);show();fit()}
 function playClip(){const [v,a,b]=songs[cur];stopAt=b;halted=false;waiting=Date.now();grace=Date.now()+1200;yt.loadVideoById({videoId:v,startSeconds:a});show()}
 function halt(){halted=true;waiting=0;yt.pauseVideo();show()}
 function tick(){if(!halted&&state()===1&&Date.now()>grace&&yt.getCurrentTime()>=stopAt)halt();show()}
 $('play').onclick=()=>{if(busy()){mark();halt()}else playClip()};
 $('more').onclick=()=>{stopAt=Math.max(yt.getCurrentTime(),songs[cur][1])+5;halted=false;waiting=Date.now();yt.playVideo();show()};
 $('full').onclick=()=>{stopAt=Infinity;halted=false;waiting=Date.now();yt.playVideo();show()};
+$('hintBtn').onclick=()=>hint($('hint').hidden);
 $('open').onclick=()=>mark();
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 $('showAll').onclick=()=>{list();$('list').showModal();$('ol').children[cur].scrollIntoView({block:'center'})};
